@@ -1,0 +1,171 @@
+# Sales Register — Enterprise Enhancement List
+
+## 🔴 CRITICAL (Security)
+
+- [ ] Ganti token auth dari base64(userId) ke JWT + refresh token
+- [ ] Hash password dengan bcrypt (create & update user)
+- [ ] RBAC middleware — `requireRole("admin" | "manager" | "cashier")`
+- [ ] Restrict CORS ke domain yang diizinkan
+- [ ] Input validation dengan Zod di semua route
+- [ ] Rate limiting per endpoint (express-rate-limit)
+
+---
+
+## 🟠 HIGH (Data Integrity)
+
+- [ ] Wrap order creation dalam DB transaction (insert order → items → stock → customer)
+- [ ] Atomic stock decrement: `SET stock = stock - qty` bukan read-then-write
+- [ ] OrderNumber pakai DB sequence / UUID, bukan `Date.now()`
+- [ ] Rollback stok saat order di-cancel/refund
+- [ ] Validasi stok tidak negatif sebelum order diproses
+
+---
+
+## 🟡 MEDIUM (Backend Features)
+
+- [ ] Audit log table — catat setiap mutasi (siapa, apa, kapan, nilai lama vs baru)
+- [ ] HPP (Harga Pokok Penjualan) per produk — ganti gross profit hardcoded 35%
+- [ ] Endpoint search orders server-side (bukan client-side filter)
+- [ ] Endpoint riwayat order per customer
+- [ ] Endpoint dashboard summary dengan filter cabang di UI
+- [ ] Cursor-based pagination untuk tabel besar
+- [ ] Soft delete konsisten (semua entitas, bukan hanya user)
+
+---
+
+## 🎨 UI/UX — POS Page
+
+- [ ] Pilih meja (table assignment) untuk order dine-in — `useListTables` sudah ada, tinggal render
+- [ ] Customer lookup saat checkout — cari pelanggan, assign ke order, poin otomatis terakumulasi
+- [ ] Diskon per item — field discount di CartItem + input di cart row
+- [ ] Diskon order level — input nominal atau persen di checkout dialog (sekarang hardcoded 0)
+- [ ] Nominal uang lebih lengkap — tambah Rp150k, Rp500k, Rp1jt, Rp2jt
+- [ ] Hold order — simpan cart sementara, bisa buka cart lain (multi-order)
+- [ ] Notes per item — tambah catatan ke item (misal: "tidak pakai bawang")
+- [ ] Keyboard shortcut — F1 buka POS, F2 checkout, angka untuk qty, Esc tutup dialog
+- [ ] Barcode scanner support — input search otomatis trigger saat scan
+
+---
+
+## 🎨 UI/UX — Orders Page
+
+- [ ] Search server-side — sekarang hanya filter 20 data di halaman aktif
+- [ ] Filter by tanggal — tidak ada date range filter sama sekali
+- [ ] Filter by kasir
+- [ ] Print struk dari detail order — tombol print di OrderDetailDialog
+- [ ] Refund partial — refund sebagian item, bukan seluruh order
+- [ ] Split bill — pecah 1 order jadi beberapa pembayaran
+
+---
+
+## 🎨 UI/UX — Products Page
+
+- [ ] Toggle view: Card ↔ Table — card tidak efisien untuk 100+ produk
+- [ ] Bulk action — aktifkan/nonaktifkan banyak produk sekaligus
+- [ ] Upload gambar produk — form ada imageUrl tapi tidak ada input file
+- [ ] Sort kolom — sort by nama, harga, stok, kategori
+- [ ] Hapus produk (soft delete)
+- [ ] Duplikasi produk — clone produk yang mirip
+
+---
+
+## 🎨 UI/UX — Customers Page
+
+- [ ] Detail customer + riwayat order — klik card → lihat semua transaksi customer itu
+- [ ] Edit customer — tidak ada tombol edit sama sekali
+- [ ] Filter by tier (Bronze/Silver/Gold/Platinum)
+- [ ] Poin redemption — tukar poin saat checkout
+- [ ] Export daftar pelanggan ke CSV
+
+---
+
+## 🎨 UI/UX — Reports Page
+
+- [ ] Export ke Excel (.xlsx) — sudah ada data, tinggal pakai library xlsx
+- [ ] Export ke PDF — print-friendly layout
+- [ ] Filter by cabang di UI — backend sudah support, UI belum ada selectnya
+- [ ] Grafik perbandingan periode (bulan ini vs bulan lalu)
+- [ ] Laporan shift — ringkasan per shift kasir (buka-tutup kasir)
+- [ ] Laporan stok — produk terlaris vs slow-moving
+- [ ] Tombol Download yang sudah diimport tapi belum dirender — fix dead code ini
+
+---
+
+## 🎨 UI/UX — Inventory Page
+
+- [ ] Tabel movement history inline — sekarang tidak ada cara lihat riwayat stok per produk dari UI
+- [ ] Alert badge di sidebar — tampilkan jumlah produk low stock di nav item Inventori
+- [ ] Filter by alert type (low stock / out of stock)
+- [ ] Bulk stock adjustment — update stok banyak produk sekaligus (stock opname)
+- [ ] Import stok dari CSV
+
+---
+
+## 🎨 UI/UX — Dashboard
+
+- [ ] Toggle periode chart — 7 hari / 30 hari (sekarang fixed 7 hari)
+- [ ] Filter by cabang — badge cabang ada di header tapi tidak fungsional
+- [ ] Widget low stock alert — tampilkan N produk yang hampir habis
+- [ ] Pending orders counter — link langsung ke orders dengan filter pending
+- [ ] Revenue target vs actual — progress bar target harian/bulanan
+
+---
+
+## 🎨 UI/UX — Layout & Global
+
+- [ ] Sidebar menu filter by role — cashier tidak perlu lihat Users, Reports, full Inventory
+- [ ] Notifikasi bell di header — low stock alerts, pending orders
+- [ ] Breadcrumb di top bar — sekarang header kosong
+- [ ] Global search — cari order/produk/customer dari mana saja
+- [ ] Dark mode toggle
+- [ ] Nama cabang di header — sekarang hanya "Cabang 1" (ID), tampilkan nama aslinya
+
+---
+
+## 🖨️ Print & Receipt
+
+- [ ] Struk preview modal — preview sebelum print
+- [ ] Print struk via `window.print()` dengan CSS print media query
+- [ ] Thermal printer support (ESC/POS) — via WebUSB atau server-side node-thermal-printer
+- [ ] Struk digital — kirim via WhatsApp / email (opsional)
+- [ ] Struk berisi: logo, nama cabang, kasir, items, subtotal, diskon, pajak, total, kembalian, QR order
+
+---
+
+## ⚙️ Settings & Config (Halaman Baru)
+
+- [ ] Halaman Settings — belum ada sama sekali
+- [ ] Konfigurasi pajak — sekarang PPN 11% hardcoded di frontend dan backend
+- [ ] Konfigurasi nama bisnis, logo, alamat (untuk struk)
+- [ ] Manajemen cabang (CRUD) — route `/branches` sudah ada, UI belum
+- [ ] Manajemen kategori (CRUD) — route `/categories` sudah ada, UI belum ada halaman dedicated
+- [ ] Jam operasional per cabang
+- [ ] Konfigurasi metode pembayaran yang aktif
+
+---
+
+## 📊 Fitur Baru (Enterprise-only)
+
+- [ ] Multi-shift management — buka/tutup shift dengan rekap kas
+- [ ] Purchase order — catat pembelian stok dari supplier
+- [ ] Supplier management
+- [ ] Resep / BOM (Bill of Materials) — 1 menu bisa deduct beberapa bahan baku
+- [ ] Loyalty program config — atur multiplier poin, threshold tier
+- [ ] Voucher / promo code — buat kode diskon dengan masa berlaku
+- [ ] Integrasi payment gateway (Midtrans/Xendit) untuk QRIS real
+- [ ] Webhook / notifikasi ke WhatsApp saat stok habis
+
+---
+
+## Total
+
+| Prioritas | Jumlah Item |
+|---|---|
+| 🔴 Critical Security | 6 |
+| 🟠 High Integrity | 5 |
+| 🟡 Medium Backend | 7 |
+| 🎨 UI/UX Improvements | ~50 |
+| 🖨️ Print & Receipt | 5 |
+| ⚙️ Settings | 8 |
+| 📊 Enterprise Features | 8 |
+| **Total** | **~89 items** |
