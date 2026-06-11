@@ -1,0 +1,2 @@
+- [KasirPro optional fields](kasirpro-optional-fields.md) — Order/Customer API fields typed optional; always use `?? 0` guards.
+- [KasirPro useListTables](kasirpro-uselisattables.md) — useListTables returns Table[] directly, not paginated like other list hooks.

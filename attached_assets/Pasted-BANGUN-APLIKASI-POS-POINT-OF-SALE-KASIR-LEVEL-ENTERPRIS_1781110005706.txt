@@ -1,0 +1,510 @@
+BANGUN APLIKASI POS (POINT OF SALE) / KASIR LEVEL ENTERPRISE YANG SIAP DIJUAL SECARA KOMERSIAL UNTUK KAFE, RESTORAN, WARUNG, TOKO RETAIL, DAN UMKM DI INDONESIA.
+
+TARGET PRODUK:
+Aplikasi harus setara produk SaaS POS modern yang digunakan ribuan merchant. Fokus pada kecepatan transaksi, kemudahan penggunaan, stabilitas, skalabilitas, dan kemudahan operasional untuk bisnis kecil hingga multi-cabang.
+
+STACK TEKNOLOGI:
+- Frontend: React + TypeScript
+- Backend: Node.js + Express/NestJS
+- Database: MySQL
+- ORM: Prisma
+- Authentication: JWT + Refresh Token
+- Cache: Redis
+- Realtime: Socket.io
+- Storage: Local Storage + S3 Compatible Storage
+- PWA (Progressive Web App)
+- Mobile Friendly
+- Offline First Capability
+- Docker Ready
+- Production Ready
+- Modular Architecture
+- Scalable Enterprise Architecture
+
+DESIGN SYSTEM:
+- Modern Enterprise SaaS
+- Warm White Theme
+- Tidak menggunakan warna mencolok
+- Tampilan premium dan profesional
+- Mobile First
+- Touch Friendly
+- Tidak terlihat seperti template admin gratis
+- Tidak terlihat seperti hasil AI generator
+- Animasi halus 150-250ms
+- Compact namun nyaman digunakan
+- Fokus pada efisiensi kasir
+
+UI/UX PRINCIPLES:
+- Kasir harus bisa melakukan transaksi dalam hitungan detik
+- Minim klik
+- Navigasi intuitif
+- Semua informasi penting terlihat jelas
+- Mudah digunakan oleh pengguna non-teknis
+- Tetap nyaman digunakan 12+ jam sehari
+
+========================================================
+MULTI TENANT SAAS
+========================================================
+
+Harus mendukung:
+
+- Super Admin
+- Owner
+- Manager
+- Kasir
+- Staff Gudang
+- Staff Produksi
+- Akuntan (Opsional)
+
+Setiap tenant memiliki:
+
+- Data terisolasi
+- Pengaturan sendiri
+- Domain sendiri (opsional)
+- Cabang sendiri
+- User sendiri
+- Produk sendiri
+
+========================================================
+MASTER DATA
+========================================================
+
+Produk:
+- Barang
+- Jasa
+- Paket
+- Bundling
+- Menu restoran
+- Produk retail
+- Produk digital
+
+Kategori Produk
+Sub Kategori
+Brand
+Satuan
+Konversi Satuan
+Pajak
+Modifier Produk
+Varian Produk
+
+Contoh:
+
+Es Kopi
+- Less Sugar
+- Normal Sugar
+- Extra Shot
+- Oat Milk
+
+========================================================
+MANAJEMEN STOK ENTERPRISE
+========================================================
+
+Stock In
+Stock Out
+Transfer Antar Gudang
+Transfer Antar Cabang
+Penyesuaian Stok
+Stock Opname
+Batch Number
+Lot Number
+Expiry Date
+
+FIFO
+FEFO
+Average Cost
+
+Mutasi Stok
+Kartu Stok
+History Pergerakan Stok
+
+Multi Gudang
+Multi Lokasi
+
+Alert:
+- Stok Minimum
+- Hampir Habis
+- Expired
+- Over Stock
+
+========================================================
+MODUL RESTORAN & CAFE
+========================================================
+
+Dine In
+Take Away
+Delivery
+
+Manajemen Meja
+
+Status:
+- Kosong
+- Terisi
+- Menunggu Pembayaran
+- Reservasi
+
+Split Bill
+Merge Table
+Move Table
+
+Kitchen Display System (KDS)
+
+Status Order:
+- Pending
+- Diproses
+- Cooking
+- Ready
+- Served
+- Completed
+
+Printer Dapur
+Printer Bar
+Printer Kasir
+
+========================================================
+MODUL KASIR
+========================================================
+
+POS Modern
+
+Pencarian Produk Cepat
+
+Barcode Scanner
+QR Scanner
+
+Shortcut Keyboard
+
+Keranjang Pintar
+
+Hold Transaction
+Resume Transaction
+
+Split Payment
+
+Metode Pembayaran:
+
+- Tunai
+- QRIS
+- Transfer Bank
+- E-Wallet
+- Kartu Debit
+- Kartu Kredit
+- Mixed Payment
+
+Refund
+Void
+Return
+
+Diskon:
+- Nominal
+- Persentase
+- Voucher
+
+Pajak Otomatis
+
+Cetak Struk
+
+Kirim Struk:
+- WhatsApp
+- Email
+- PDF
+
+========================================================
+CRM & CUSTOMER
+========================================================
+
+Database Pelanggan
+
+Member
+
+Membership Tier:
+
+- Silver
+- Gold
+- Platinum
+
+Point Reward
+
+Loyalty Program
+
+Riwayat Pembelian
+
+Voucher
+
+Promo Personal
+
+Customer Analytics
+
+========================================================
+PURCHASING
+========================================================
+
+Supplier
+
+Purchase Request
+
+Purchase Order
+
+Goods Receipt
+
+Retur Pembelian
+
+Hutang Supplier
+
+Riwayat Pembelian
+
+========================================================
+PRODUKSI / RESEP
+========================================================
+
+Bill of Materials (BOM)
+
+Resep Produk
+
+Semi Finished Goods
+
+Finished Goods
+
+Pemakaian Bahan Otomatis
+
+Kalkulasi HPP
+
+Food Cost Analysis
+
+Yield Management
+
+========================================================
+PROMO ENGINE
+========================================================
+
+Diskon Produk
+
+Diskon Kategori
+
+Buy X Get Y
+
+Happy Hour
+
+Promo Jam Tertentu
+
+Promo Hari Tertentu
+
+Voucher
+
+Kupon
+
+Promo Membership
+
+========================================================
+LAPORAN ENTERPRISE
+========================================================
+
+Dashboard Real Time
+
+Penjualan Harian
+Penjualan Mingguan
+Penjualan Bulanan
+
+Laba Kotor
+
+Produk Terlaris
+
+Kategori Terlaris
+
+Jam Ramai
+
+Performa Cabang
+
+Performa Kasir
+
+Performa Produk
+
+Laporan Pajak
+
+Laporan Diskon
+
+Laporan Retur
+
+Laporan Stok
+
+Laporan Pembelian
+
+Export:
+
+Excel
+PDF
+CSV
+
+========================================================
+MULTI CABANG
+========================================================
+
+Kelola Banyak Cabang
+
+Transfer Barang
+
+Transfer Kas
+
+Monitoring Real Time
+
+Perbandingan Cabang
+
+Konsolidasi Data
+
+========================================================
+NOTIFIKASI
+========================================================
+
+Realtime Notification
+
+WhatsApp Gateway Ready
+
+Email Notification
+
+Push Notification
+
+Alert:
+- Stok Menipis
+- Transaksi Gagal
+- Produk Expired
+- Target Penjualan
+
+========================================================
+SECURITY ENTERPRISE
+========================================================
+
+RBAC (Role Based Access Control)
+
+Audit Log
+
+Activity Log
+
+Session Management
+
+Device Management
+
+Login History
+
+2FA Ready
+
+IP Restriction
+
+Permission Granular
+
+========================================================
+OFFLINE MODE
+========================================================
+
+Kasir tetap dapat digunakan saat internet mati.
+
+Data disimpan lokal sementara.
+
+Auto Sync ketika koneksi kembali normal.
+
+Conflict Resolution System.
+
+========================================================
+API & INTEGRATION
+========================================================
+
+QRIS Integration Ready
+
+WhatsApp Gateway Ready
+
+Payment Gateway Ready
+
+Marketplace Ready
+
+Accounting Integration Ready
+
+Open API
+
+Webhook
+
+========================================================
+PWA MOBILE EXPERIENCE
+========================================================
+
+Harus terasa seperti aplikasi native.
+
+Bottom Navigation
+
+Touch Friendly
+
+Swipe Interaction
+
+Fast Loading
+
+Offline Capability
+
+Installable ke Android dan iPhone
+
+========================================================
+DASHBOARD DESIGN
+========================================================
+
+Design harus setara software enterprise modern.
+
+Referensi:
+- Toast POS
+- Square POS
+- Lightspeed
+- Majoo
+- Moka
+- Olsera
+
+Karakter Design:
+- Warm White
+- Premium
+- Minimalis
+- Elegan
+- Compact
+- Informasi padat
+- Tidak ramai
+- Tidak norak
+- Tidak seperti template admin gratis
+- Tidak terlihat hasil AI Generator
+
+========================================================
+ARSITEKTUR KODE
+========================================================
+
+Gunakan:
+
+Feature Based Architecture
+
+src/
+ modules/
+ shared/
+ components/
+ services/
+ repositories/
+ middleware/
+ hooks/
+ types/
+ utils/
+
+Backend:
+
+controllers/
+ services/
+ repositories/
+ validators/
+ middleware/
+ jobs/
+ websocket/
+ modules/
+
+Semua kode harus:
+- Clean Code
+- SOLID Principle
+- Enterprise Grade
+- Modular
+- Reusable
+- Scalable
+- Maintainable
+- Production Ready
+
+========================================================
+OUTPUT YANG DIHARAPKAN
+========================================================
+
+Bangun aplikasi POS Enterprise lengkap siap produksi dengan kualitas SaaS komersial yang layak dijual ke ribuan UMKM, restoran, cafe, franchise, dan bisnis multi-cabang di Indonesia. Fokus pada kecepatan transaksi, stabilitas, UX premium, skalabilitas tinggi, mobile-first experience, dan kemudahan operasional harian.
